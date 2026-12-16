@@ -1,0 +1,29 @@
+name: Build CozyDiary
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish
+        run: dotnet publish CozyDiary.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+      - name: Zip
+        run: Compress-Archive -Path publish/* -DestinationPath CozyDiary-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CozyDiary-windows
+          path: CozyDiary-windows.zip
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: CozyDiary v1.0.0
+          files: CozyDiary-windows.zip
