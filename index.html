@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cozy Diary — il tuo diario virtuale</title>
+<meta name="description" content="Un diario virtuale cozy e personalizzabile: personaggio, colori, pagine, umore, canzoni e promemoria.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧸</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">🧸</span><div><h1>Cozy Diary</h1><p>il tuo diario virtuale</p></div></div>
+  <nav>
+    <button data-view="diario" class="nav-btn active">📖 Diario</button>
+    <button data-view="personaggio" class="nav-btn">🎨 Personaggio</button>
+    <button data-view="promemoria" class="nav-btn">⏰ Promemoria</button>
+    <button data-view="statistiche" class="nav-btn">📊 Statistiche</button>
+  </nav>
+</header>
+
+<main>
+  <!-- PERSONAGGIO SEMPRE VISIBILE -->
+  <section class="hero card">
+    <div class="character-wrap">
+      <div id="characterBox" class="character-box" aria-label="Il tuo personaggio">
+        <div id="characterPlaceholder" class="character-placeholder">🧸<span>Crea il tuo personaggio<br>nella sezione Personaggio</span></div>
+        <img id="characterImg" alt="Personaggio personalizzato" hidden>
+        <div id="characterSvg" hidden></div>
+      </div>
+      <p id="characterName" class="character-name">Il tuo compagno di diario</p>
+      <p id="characterGreeting" class="character-greeting">Ciao! Scriviamo qualcosa di bello oggi?</p>
+    </div>
+    <div class="hero-text">
+      <h2 id="todayTitle">Oggi</h2>
+      <p id="todayDate" class="muted"></p>
+      <div class="quick-stats">
+        <div><strong id="statPages">0</strong><span>pagine</span></div>
+        <div><strong id="statStreak">0</strong><span>giorni di fila</span></div>
+        <div><strong id="statMood">—</strong><span>umore frequente</span></div>
+      </div>
+      <button class="btn primary" id="btnWriteNow">✏️ Scrivi la pagina di oggi</button>
+    </div>
+  </section>
+
+  <!-- DIARIO -->
+  <section id="view-diario" class="view active">
+    <div class="grid">
+      <form id="entryForm" class="card">
+        <h2 id="formTitle">Nuova pagina</h2>
+        <input type="hidden" id="entryId">
+        <label>Data <input type="date" id="entryDate" required></label>
+        <label>Titolo <input type="text" id="entryTitle" placeholder="Es. Una giornata tranquilla" maxlength="90"></label>
+        <label>Come ti senti?
+          <div class="moods" id="moodPicker" role="radiogroup" aria-label="Umore">
+            <button type="button" data-mood="felice">😊 Felice</button>
+            <button type="button" data-mood="tranquillo">🌿 Tranquillo</button>
+            <button type="button" data-mood="innamorato">💗 Innamorato</button>
+            <button type="button" data-mood="triste">🌧️ Triste</button>
+            <button type="button" data-mood="stanco">😴 Stanco</button>
+            <button type="button" data-mood="natalizio">🎄 Natalizio</button>
+          </div>
+        </label>
+        <label>🎵 Canzone ascoltata <input type="text" id="entrySong" placeholder="Es. Laufey — From The Start" maxlength="120"></label>
+        <label>La tua pagina
+          <textarea id="entryText" rows="7" placeholder="Caro diario, oggi..." required></textarea>
+        </label>
+        <div class="row">
+          <button class="btn primary" type="submit">💾 Salva pagina</button>
+          <button class="btn ghost" type="button" id="btnCancelEdit" hidden>Annulla modifica</button>
+        </div>
+        <p class="hint">Le pagine restano salvate in questo browser (localStorage). Nessuno le vede tranne te.</p>
+      </form>
+
+      <div class="card">
+        <div class="row space"><h2>Le tue pagine</h2><input type="search" id="searchInput" placeholder="🔍 Cerca..."></div>
+        <div id="entriesList" class="entries"></div>
+        <p id="entriesEmpty" class="empty">Nessuna pagina ancora. La prima è la più bella da scrivere ✨</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAGGIO -->
+  <section id="view-personaggio" class="view">
+    <div class="grid">
+      <div class="card">
+        <h2>🖼️ Modo 1 — Carica un'immagine</h2>
+        <p class="muted">Scegli una foto o un disegno: verrà mostrato in stile cozy, dentro una cornice morbida, e i colori del diario verranno estratti automaticamente dall'immagine.</p>
+        <label class="upload">📂 Scegli immagine
+          <input type="file" id="imageUpload" accept="image/*" hidden>
+        </label>
+        <p class="hint">Usa solo immagini tue o che hai il permesso di usare. L'immagine resta nel tuo browser, non viene caricata da nessuna parte.</p>
+        <label>Nome del personaggio <input type="text" id="charNameInput" placeholder="Es. Mei Mei" maxlength="40"></label>
+        <button class="btn primary" id="btnSaveName">Salva nome</button>
+      </div>
+
+      <div class="card">
+        <h2>✨ Modo 2 — Descrivi il personaggio</h2>
+        <p class="muted">Descrivilo a parole: verrà creato un avatar illustrato originale (SVG) in base alle tue parole. Nessuna immagine protetta da copyright.</p>
+        <label>Descrizione
+          <textarea id="charDescription" rows="4" placeholder="Es. una ragazza con capelli castani e fiocco azzurro, felpa celeste, guance rosa, stella gialla, cuffie"></textarea>
+        </label>
+        <div class="chips" id="descChips">
+          <button type="button">capelli castani</button><button type="button">capelli biondi</button>
+          <button type="button">capelli rosa</button><button type="button">fiocco</button>
+          <button type="button">cuffie</button><button type="button">stella gialla</button>
+          <button type="button">gatto</button><button type="button">orso</button>
+          <button type="button">coniglio</button><button type="button">felpa azzurra</button>
+          <button type="button">felpa rosa</button><button type="button">guance rosa</button>
+          <button type="button">occhiali</button><button type="button">corona</button>
+        </div>
+        <button class="btn primary" id="btnGenerate">🎨 Genera personaggio</button>
+        <p class="hint">Prova parole come: castani, biondi, neri, rosa, azzurri, fiocco, cuffie, stella, gatto, orso, coniglio, occhiali, corona, felpa azzurra/rosa/verde/viola.</p>
+      </div>
+
+      <div class="card">
+        <h2>🎨 Colori del diario</h2>
+        <p class="muted">Automatici dal personaggio oppure scelti da te.</p>
+        <div class="row">
+          <button class="btn" id="btnAutoColors">🌈 Automatici dal personaggio</button>
+        </div>
+        <div class="color-grid">
+          <label>Colore principale <input type="color" id="colorPrimary" value="#3a6bff"></label>
+          <label>Colore morbido <input type="color" id="colorSoft" value="#dbeafe"></label>
+          <label>Sfondo <input type="color" id="colorBg" value="#eef6ff"></label>
+          <label>Accento <input type="color" id="colorAccent" value="#ffd166"></label>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="btnApplyColors">Applica colori</button>
+          <button class="btn ghost" id="btnResetColors">Ripristina azzurro pastello</button>
+        </div>
+        <div id="palettePreview" class="palette"></div>
+      </div>
+
+      <div class="card">
+        <h2>🧹 Rimuovi personaggio</h2>
+        <p class="muted">Torna all'orsetto iniziale. Le pagine del diario non vengono toccate.</p>
+        <button class="btn danger" id="btnRemoveCharacter">Rimuovi personaggio</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMEMORIA -->
+  <section id="view-promemoria" class="view">
+    <div class="grid">
+      <form id="reminderForm" class="card">
+        <h2>⏰ Nuovo promemoria</h2>
+        <p class="muted">Ti ricorda di scrivere nel diario all'ora che scegli, ogni giorno.</p>
+        <label>Ora <input type="time" id="reminderTime" required value="20:30"></label>
+        <label>Messaggio <input type="text" id="reminderMessage" placeholder="Es. È ora di scrivere nel diario!" maxlength="120" value="È ora di scrivere nel diario! 🧸"></label>
+        <button class="btn primary" type="submit">Aggiungi promemoria</button>
+        <hr>
+        <button class="btn" type="button" id="btnNotifyPermission">🔔 Attiva notifiche del browser</button>
+        <p id="notifyStatus" class="hint"></p>
+        <p class="hint">Le notifiche funzionano mentre questa pagina è aperta nel browser.</p>
+      </form>
+      <div class="card">
+        <h2>I tuoi promemoria</h2>
+        <div id="remindersList" class="entries"></div>
+        <p id="remindersEmpty" class="empty">Nessun promemoria. Aggiungine uno per non dimenticare di scrivere.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTICHE -->
+  <section id="view-statistiche" class="view">
+    <div class="grid">
+      <div class="card"><h2>📊 In numeri</h2><div id="statsBox"></div></div>
+      <div class="card"><h2>🎵 Canzoni più ascoltate</h2><div id="songsBox"></div></div>
+      <div class="card"><h2>💾 I tuoi dati</h2>
+        <p class="muted">Esporta una copia di sicurezza o importa pagine salvate.</p>
+        <div class="row">
+          <button class="btn" id="btnExport">⬇️ Esporta JSON</button>
+          <label class="upload small">⬆️ Importa JSON<input type="file" id="importFile" accept="application/json" hidden></label>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><p>Cozy Diary — fatto con 🧸 · I tuoi dati restano nel tuo browser</p></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
