@@ -2,19 +2,28 @@
 
 **Your Own Diary! Use your character and express your feelings!**
 
-Un diario virtuale cozy e personalizzabile: scegli il tuo personaggio, i colori si adattano a lui, scrivi le tue pagine con umore e canzone ascoltata, e un promemoria ti ricorda di scrivere ogni giorno.
+CozyDiary è un diario virtuale cozy per Windows: scegli il tuo personaggio, i colori dell'app si adattano a lui, scrivi le tue pagine con umore e canzone ascoltata, e un promemoria ti ricorda di scrivere ogni giorno.
 
-## ✨ Cosa sa fare
+## ✨ Funzioni
 
-- **Personaggio personalizzabile**: carica un'immagine oppure descrivi il personaggio a parole e viene creato un avatar illustrato originale. I colori del diario si adattano automaticamente al personaggio.
-- **Colori**: automatici dal personaggio oppure scelti a mano.
-- **Pagine di diario**: data, titolo, testo, umore e canzone ascoltata, con ricerca, modifica ed eliminazione.
-- **Promemoria**: un avviso giornaliero per ricordarti di scrivere.
-- **Statistiche**: pagine scritte, giorni di fila, umore più frequente e canzoni più ascoltate, con export/import di backup.
+- **Personaggio personalizzabile**: carica un'immagine oppure descrivi il personaggio a parole e l'app disegna un avatar originale in base alla descrizione.
+- **Colori automatici o manuali**: la palette si adatta ai colori del personaggio, oppure la scegli tu.
+- **Pagine di diario**: data, titolo, testo, umore e canzone ascoltata.
+- **Promemoria giornalieri**: un avviso in app all'ora scelta.
+- **Statistiche**: pagine scritte, giorni di fila, parole totali, umore più frequente e canzone più ascoltata.
+- Interfaccia pulita in azzurro pastello, finestra con angoli morbidi.
 
 ## 🔒 Privacy
 
-Pagine, personaggio, colori e promemoria restano salvati nel browser dell'utente. Nessun dato viene inviato a server esterni.
+Pagine, personaggio, colori e promemoria sono salvati solo sul computer dell'utente, in `%AppData%\CozyDiary`. Nessun dato viene inviato a server esterni e nessuna chiave API è presente nel codice.
+
+## 🛠 Compilazione
+
+Progetto C# WPF su .NET 8 per Windows:
+
+```powershell
+dotnet build -c Release
+```
 
 ---
 
